@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Tahun Baru 2027 Sayangkuuu 🤍🤍🤍</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #f1f8fe 100%);
+      color: #4a4a4a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Area Amplop Interaktif */
+    #layar-amplop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .petunjuk {
+      font-size: 14px;
+      color: #6b8299;
+      margin-bottom: 24px;
+    }
+
+    .amplop-wrapper {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background-color: #7bb4e3;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 28px rgba(90, 148, 201, 0.25);
+      cursor: pointer;
+      margin-bottom: 28px;
+    }
+
+    .kertas-mini {
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      width: 250px;
+      height: 150px;
+      background: #fff;
+      border-radius: 8px;
+      transition: transform 0.6s ease 0.3s;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 20px;
+      font-size: 14px;
+      color: #5b9bd5;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .amplop-depan {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .amplop-depan::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-left: 140px solid #96c5ec;
+      border-right: 140px solid #96c5ec;
+      border-top: 90px solid transparent;
+      border-bottom: 90px solid #89bce8;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tutup-amplop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 105px solid #6ba6db;
+      transform-origin: top;
+      transition: transform 0.5s ease;
+      z-index: 4;
+    }
+
+    .segel-hati {
+      position: absolute;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      background: #5b9bd5;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      z-index: 5;
+      transition: opacity 0.3s ease;
+    }
+
+    .amplop-wrapper.terbuka .tutup-amplop {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .amplop-wrapper.terbuka .segel-hati {
+      opacity: 0;
+    }
+    .amplop-wrapper.terbuka .kertas-mini {
+      transform: translateY(-65px);
+    }
+
+    .btn-buka {
+      background-color: #5b9bd5;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(91, 155, 213, 0.3);
+      font-family: inherit;
+    }
+
+    /* Isi Surat Lengkap */
+    #isi-surat {
+      display: none;
+      background: white;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(91, 155, 213, 0.12);
+      animation: munculSurat 0.8s ease forwards;
+    }
+    @keyframes munculSurat {
+      from { opacity: 0; transform: scale(0.95) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge-tahun {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #5b9bd5;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .bingkai-foto {
+      background: #fff;
+      padding: 10px 10px 18px 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .bingkai-foto img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .caption-foto {
+      font-size: 12px;
+      color: #7c93a8;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    h2 { color: #5b9bd5; font-size: 20px; margin-bottom: 14px; }
+    p { line-height: 1.75; font-size: 15px; margin-bottom: 14px; }
+
+    .kotak-target {
+      background: #f4f9fe;
+      border-left: 4px solid #7bb4e3;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+    .kotak-target h3 {
+      color: #5b9bd5;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .kotak-target ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #555;
+    }
+    .kotak-target li {
+      margin-bottom: 8px;
+    }
+
+    .penutup { margin-top: 20px; font-weight: bold; color: #5b9bd5; }
+
+    .kontrol-musik {
+      margin-top: 20px;
+      text-align: right;
+    }
+    #btn-musik {
+      background: #e3f2fd;
+      color: #5b9bd5;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Latar -->
+  <audio id="musik" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tampilan Amplop -->
+  <div id="layar-amplop">
+    <p class="petunjuk">Nyalakan volume HP kamu dulu ya 🔊</p>
+    
+    <div class="amplop-wrapper" id="amplop" onclick="bukaAmplop()">
+      <div class="tutup-amplop"></div>
+      <div class="kertas-mini">Untuk Kamu di 2027 🤍</div>
+      <div class="amplop-depan"></div>
+      <div class="segel-hati">🤍</div>
+    </div>
+
+    <button class="btn-buka" onclick="bukaAmplop()">Ketuk Amplop untuk Membuka</button>
+  </div>
+
+  <!-- Isi Surat Lengkap -->
+  <div id="isi-surat">
+    <div style="text-align: center;">
+      <span class="badge-tahun">✨ Happy New Year 2027 🤍</span>
+    </div>
+
+    <div class="bingkai-foto">
+      <img src="foto.jpg" alt="Foto Kita">
+      <div class="caption-foto">Menutup tahun bersamamu dan menyambut 2027 🤍</div>
+    </div>
+
+    <h2>Selamat Tahun Baru 2027, Sayang 🤍</h2>
+    <p>Terima kasih sudah menemani setiap langkah dan cerita di sepanjang tahun kemarin. Harapanku di tahun yang baru ini sederhana: semoga kita selalu sehat, bahagia, dan terus saling menguatkan apa pun keadaannya.</p>
+
+    <div class="kotak-target">
+      <h3>Target Kita di 2027 🤍</h3>
+      <ul>
+        <li>🤍 <strong>Liburan bareng</strong> ke tempat yang sudah lama kita rencanakan,misal disneyland? Hehehe aminin ajaa duluuu 🤏🤏🤏</li>
+        <li>🤍 <strong>Tetap bareng satu sama lain dalam keadaan apapun</strong></strong> agar kita bisa saling percaya satu sama lain.</li>
+        <li>🤍 <strong>Mencapai target karier/studi</strong> masing-masing sambil tetap saling dukung. Aku dan kamu di UGM! AMINNN 🫶</li>
+        <li>🤍 <strong>Rutin nyempetin quality time</strong> tanpa gangguan kesibukan masing masing, ini sihh wajibb call ann teruss ndaa sihhh cintaaa 🤍🤍🤍???</li>
+      </ul>
+    </div>
+
+    <p>Semoga semua target kecil maupun besar di atas bisa kita centang satu per satu tahun ini.</p>
+    <p class="penutup">Selamat tahun baru, aku sayang kamu selalu 🤍</p>
+
+    <div class="kontrol-musik">
+      <button id="btn-musik" onclick="toggleMusik()">⏸️ Jeda Lagu</button>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('musik');
+    const btnMusik = document.getElementById('btn-musik');
+    const amplop = document.getElementById('amplop');
+    const layarAmplop = document.getElementById('layar-amplop');
+    const isiSurat = document.getElementById('isi-surat');
+    let sudahDibuka = false;
+
+    function bukaAmplop() {
+      if (sudahDibuka) return;
+      sudahDibuka = true;
+
+      amplop.classList.add('terbuka');
+      audio.play().catch(e => console.log("Menunggu interaksi audio"));
+
+      setTimeout(() => {
+        layarAmplop.style.opacity = '0';
+        setTimeout(() => {
+          layarAmplop.style.display = 'none';
+          isiSurat.style.display = 'block';
+        }, 500);
+      }, 1100);
+    }
+
+    function toggleMusik() {
+      if (audio.paused) {
+        audio.play();
+        btnMusik.innerText = "⏸️ Jeda Lagu";
+      } else {
+        audio.pause();
+        btnMusik.innerText = "▶️ Putar Lagu";
+      }
+    }
+  </script>
+
+</body>
+</html>
